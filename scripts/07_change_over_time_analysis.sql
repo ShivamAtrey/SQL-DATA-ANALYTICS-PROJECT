@@ -21,7 +21,7 @@ select
 year(order_date) as order_year,
 month(order_date) as order_month,
 sum(sales_value) as total_sales,
-count(customer_key) as totat_customer,
+count(distinct customer_key) as totat_customer,
 sum(quantity) as totat_quantity
 from gold_fact_sales
 where order_date is not null
@@ -33,7 +33,7 @@ group by order_year, order_month
 select
 date_format(order_date, '%Y-%b') as format_order_date,
 sum(sales_value) as total_sales,
-count(customer_key) as totat_customer,
+count(distinct customer_key) as totat_customer,
 sum(quantity) as totat_quantity
 from gold_fact_sales
 where order_date is not null
