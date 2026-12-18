@@ -73,6 +73,7 @@ case when age < 20 then 'Under 20'
 		when age between 20 and 29 then '20-29'
 		when age between 30 and 39 then '30-39'
 		when age between 40 and 49 then '40-49'
+		when age is null then 'unknown'
 		else '50 and above'
 end as age_group,
 case 
