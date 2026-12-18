@@ -47,6 +47,7 @@ end as Avg_status,
 -- current_sales - lag(current_sales) over (partition by product_name order by order_year) as diff_previous_year_sales,
 case when current_sales - lag(current_sales) over (partition by product_name order by order_year) > 0 then 'Sale Increased'
 	 when current_sales - lag(current_sales) over (partition by product_name order by order_year) < 0 then 'Sale Decreased'
+	 when lag(current_sales) over (partition by product_name order by order_year) is null then 'No previous year data'
      else 'No change in Sales'
 end as yearly_sales_performance_remarks
 from yearly_product_sales;
